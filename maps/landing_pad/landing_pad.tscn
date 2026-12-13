@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cv5jryokn61g4"]
+
+[ext_resource type="Script" uid="uid://cs1nxmsau3c13" path="res://maps/landing_pad/landing_pad.gd" id="1_pad"]
+[ext_resource type="Script" uid="uid://ckp6jbn33iewm" path="res://addons/ros2godot/geo_reference.gd" id="2_geo"]
+
+[sub_resource type="StandardMaterial3D" id="mat_concrete"]
+albedo_color = Color(0.58, 0.58, 0.56, 1)
+roughness = 0.95
+
+[sub_resource type="CylinderMesh" id="m_slab"]
+material = SubResource("mat_concrete")
+top_radius = 43.0
+bottom_radius = 43.0
+height = 0.4
+radial_segments = 96
+
+[sub_resource type="StandardMaterial3D" id="mat_paint"]
+albedo_color = Color(0.95, 0.8, 0.1, 1)
+roughness = 0.8
+
+[sub_resource type="TorusMesh" id="m_ring"]
+material = SubResource("mat_paint")
+inner_radius = 39.6
+outer_radius = 40.4
+rings = 128
+ring_segments = 8
+
+[sub_resource type="CylinderShape3D" id="s_slab"]
+height = 0.4
+radius = 43.0
+
+[node name="LandingPad" type="Node3D" unique_id=1175311174]
+script = ExtResource("1_pad")
+
+[node name="Slab" type="MeshInstance3D" parent="." unique_id=936749400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("m_slab")
+
+[node name="Ring" type="MeshInstance3D" parent="." unique_id=1012855399]
+transform = Transform3D(1, 0, 0, 0, 0.005, 0, 0, 0, 1, 0, 0.102, 0)
+mesh = SubResource("m_ring")
+metadata/role = "Painted circle, 80 m across"
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1381072422]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=649325254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("s_slab")
+
+[node name="GeoReference" type="Node3D" parent="." unique_id=788761212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("2_geo")
+metadata/role = "Origin of the ENU map frame (pad centre, slab surface); keep in sync with rocket_bringup/config/site.yaml"

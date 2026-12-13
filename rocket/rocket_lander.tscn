@@ -1,0 +1,855 @@
+[gd_scene format=3 uid="uid://bx4txgyw3jv1e"]
+
+[ext_resource type="Script" uid="uid://bmlfr16mss2e7" path="res://addons/ros2godot/tf_frame.gd" id="1_tfframe"]
+[ext_resource type="Script" uid="uid://dusfdoh0tuha8" path="res://rocket/rocket_actuators.gd" id="2_actuators"]
+[ext_resource type="Script" uid="uid://ibpoiha18u8v" path="res://addons/ros2godot/gnss_sensor.gd" id="3_gnss"]
+[ext_resource type="Script" uid="uid://cbeyd5imuig23" path="res://addons/ros2godot/barometer_sensor.gd" id="4_baro"]
+[ext_resource type="Script" uid="uid://yw7stiqq7a3j" path="res://addons/ros2godot/range_sensor.gd" id="5_range"]
+[ext_resource type="Script" uid="uid://8hf6u02lep8g" path="res://addons/ros2godot/ground_truth_odometry.gd" id="6_truth"]
+[ext_resource type="Script" uid="uid://bpv7f4g3vkk1e" path="res://rocket/rocket_failure.gd" id="7_failure"]
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.93, 0.93, 0.95, 1)
+metallic = 0.15
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="m_body"]
+material = SubResource("mat_body")
+top_radius = 1.5
+bottom_radius = 1.5
+height = 20.0
+radial_segments = 48
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m_fairing"]
+material = SubResource("mat_body")
+top_radius = 0.3
+bottom_radius = 1.5
+height = 6.0
+radial_segments = 48
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_black"]
+albedo_color = Color(0.07, 0.07, 0.08, 1)
+metallic = 0.2
+roughness = 0.6
+
+[sub_resource type="SphereMesh" id="m_tip"]
+material = SubResource("mat_black")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="m_band"]
+material = SubResource("mat_black")
+top_radius = 1.52
+bottom_radius = 1.52
+height = 0.8
+radial_segments = 48
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m_skirt"]
+material = SubResource("mat_black")
+top_radius = 1.5
+bottom_radius = 1.4
+height = 1.5
+radial_segments = 48
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_engine"]
+albedo_color = Color(0.18, 0.14, 0.12, 1)
+metallic = 0.9
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="m_bell_c"]
+material = SubResource("mat_engine")
+top_radius = 0.15
+bottom_radius = 0.55
+height = 1.4
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m_bell_o"]
+material = SubResource("mat_engine")
+top_radius = 0.12
+bottom_radius = 0.4
+height = 1.4
+radial_segments = 32
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="mat_steel"]
+albedo_color = Color(0.4, 0.42, 0.45, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="m_fin"]
+material = SubResource("mat_steel")
+size = Vector3(1.4, 1.2, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="mat_leg"]
+albedo_color = Color(0.55, 0.55, 0.58, 1)
+metallic = 0.7
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="m_leg"]
+material = SubResource("mat_leg")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 6.0
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m_foot"]
+material = SubResource("mat_leg")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 0.15
+radial_segments = 32
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="s_foot_sense"]
+height = 0.3
+radius = 0.55
+
+[sub_resource type="BoxMesh" id="m_pod_arm"]
+material = SubResource("mat_black")
+size = Vector3(0.7, 0.15, 0.15)
+
+[sub_resource type="BoxMesh" id="m_pod_strut"]
+material = SubResource("mat_black")
+size = Vector3(0.12, 1.9, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="mat_sensor"]
+albedo_color = Color(0.05, 0.35, 0.6, 1)
+metallic = 0.3
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="m_pod_head"]
+material = SubResource("mat_sensor")
+size = Vector3(0.35, 0.3, 0.35)
+
+[sub_resource type="CylinderMesh" id="m_gnss"]
+material = SubResource("mat_black")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.05
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="m_pitot"]
+material = SubResource("mat_steel")
+top_radius = 0.02
+bottom_radius = 0.03
+height = 1.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="m_startracker"]
+material = SubResource("mat_sensor")
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="CylinderShape3D" id="s_body"]
+height = 20.0
+radius = 1.5
+
+[sub_resource type="CylinderShape3D" id="s_fairing"]
+height = 6.0
+radius = 0.9
+
+[sub_resource type="CylinderShape3D" id="s_skirt"]
+height = 1.5
+radius = 1.4
+
+[sub_resource type="CylinderShape3D" id="s_foot"]
+height = 0.15
+radius = 0.45
+
+[node name="Rocket" type="RigidBody3D" unique_id=488455244]
+collision_layer = 2
+mass = 22000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -3, 0)
+can_sleep = false
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+linear_damp_mode = 1
+angular_damp_mode = 1
+metadata/frame_convention = "Body frame origin at fuselage mid-point. +Y = nose / thrust direction. Downward sensors look along local -Y. Camera3D nodes look along local -Z. Thruster/engine nodes push along their local +Y. Nodes named *ThrustPoint are force application points."
+metadata/layers = "Rocket = layer 2, world/pad/terrain expected on layer 1."
+metadata/dry_mass_note = "mass is the wet landing mass (kg); update as propellant burns. Custom CoM is below mid-point."
+metadata/damping_note = "Linear/angular damping replaced with 0: rocket_physics.gd models aerodynamic drag itself; Godot's default 0.1 damping acted as unmodelled drag."
+
+[node name="Geometry" type="Node3D" parent="." unique_id=1812863923]
+
+[node name="Body" type="MeshInstance3D" parent="Geometry" unique_id=220689216]
+mesh = SubResource("m_body")
+
+[node name="Fairing" type="MeshInstance3D" parent="Geometry" unique_id=1747441077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+mesh = SubResource("m_fairing")
+
+[node name="NoseTip" type="MeshInstance3D" parent="Geometry" unique_id=1909474633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16, 0)
+mesh = SubResource("m_tip")
+
+[node name="InterstageBand" type="MeshInstance3D" parent="Geometry" unique_id=1553734837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.4, 0)
+mesh = SubResource("m_band")
+
+[node name="EngineSkirt" type="MeshInstance3D" parent="Geometry" unique_id=1857053276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.75, 0)
+mesh = SubResource("m_skirt")
+
+[node name="Collision" type="Node3D" parent="." unique_id=217472082]
+
+[node name="Propulsion" type="Node3D" parent="." unique_id=384704591]
+
+[node name="Engine_Center_Gimbal_Pitch" type="Node3D" parent="Propulsion" unique_id=1594567272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11.4, 0)
+script = ExtResource("1_tfframe")
+frame_id = "engine_center_gimbal_x_link"
+metadata/role = "Center engine gimbal, pitch axis (rotate about local X)"
+metadata/range_deg = 5.0
+metadata/encoder = "position+rate"
+
+[node name="Engine_Center_Gimbal_Yaw" type="Node3D" parent="Propulsion/Engine_Center_Gimbal_Pitch" unique_id=1426144193]
+script = ExtResource("1_tfframe")
+frame_id = "engine_center_gimbal_y_link"
+metadata/role = "Center engine gimbal, yaw axis (rotate about local Z)"
+metadata/range_deg = 5.0
+metadata/encoder = "position+rate"
+
+[node name="Engine_Center_Bell" type="MeshInstance3D" parent="Propulsion/Engine_Center_Gimbal_Pitch/Engine_Center_Gimbal_Yaw" unique_id=1403013345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+mesh = SubResource("m_bell_c")
+
+[node name="Engine_Center_ThrustPoint" type="Marker3D" parent="Propulsion/Engine_Center_Gimbal_Pitch/Engine_Center_Gimbal_Yaw" unique_id=1282588480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+metadata/role = "Thrust application point, force along local +Y"
+metadata/throttle_min = 0.4
+metadata/throttle_max = 1.0
+
+[node name="Engine_Center_ChamberPressure" type="Node3D" parent="Propulsion/Engine_Center_Gimbal_Pitch/Engine_Center_Gimbal_Yaw" unique_id=1393246974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+metadata/sensor = "chamber pressure placeholder"
+
+[node name="Engine_Outer_PX" type="MeshInstance3D" parent="Propulsion" unique_id=783961179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -12.1, 0)
+mesh = SubResource("m_bell_o")
+
+[node name="ThrustPoint" type="Marker3D" parent="Propulsion/Engine_Outer_PX" unique_id=815065826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/role = "Fixed outer engine (ascent / boostback); typically off during landing"
+
+[node name="Engine_Outer_NX" type="MeshInstance3D" parent="Propulsion" unique_id=1733686760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -12.1, 0)
+mesh = SubResource("m_bell_o")
+
+[node name="ThrustPoint" type="Marker3D" parent="Propulsion/Engine_Outer_NX" unique_id=1137818720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/role = "Fixed outer engine (ascent / boostback); typically off during landing"
+
+[node name="Engine_Outer_PZ" type="MeshInstance3D" parent="Propulsion" unique_id=996924688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.1, 1)
+mesh = SubResource("m_bell_o")
+
+[node name="ThrustPoint" type="Marker3D" parent="Propulsion/Engine_Outer_PZ" unique_id=108533173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/role = "Fixed outer engine (ascent / boostback); typically off during landing"
+
+[node name="Engine_Outer_NZ" type="MeshInstance3D" parent="Propulsion" unique_id=1081801945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12.1, -1)
+mesh = SubResource("m_bell_o")
+
+[node name="ThrustPoint" type="Marker3D" parent="Propulsion/Engine_Outer_NZ" unique_id=1832181011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+metadata/role = "Fixed outer engine (ascent / boostback); typically off during landing"
+
+[node name="RCS" type="Node3D" parent="Propulsion" unique_id=102775787]
+metadata/role = "Cold-gas attitude thrusters, force along local +Y of each marker"
+
+[node name="PitchYaw_PX" type="Marker3D" parent="Propulsion/RCS" unique_id=1249459721]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.5, 9.6, 0)
+metadata/role = "Pitch/yaw thruster, force points toward the body axis"
+
+[node name="PitchYaw_NZ" type="Marker3D" parent="Propulsion/RCS" unique_id=336671639]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 9.6, -1.5)
+metadata/role = "Pitch/yaw thruster, force points toward the body axis"
+
+[node name="PitchYaw_NX" type="Marker3D" parent="Propulsion/RCS" unique_id=723672751]
+transform = Transform3D(4.371139e-08, 1, -8.742278e-08, 1, -4.371139e-08, 0, -3.821371e-15, -8.742278e-08, -1, -1.5, 9.6, 0)
+metadata/role = "Pitch/yaw thruster, force points toward the body axis"
+
+[node name="PitchYaw_PZ" type="Marker3D" parent="Propulsion/RCS" unique_id=171717661]
+transform = Transform3D(-5.2125306e-16, -1.1924881e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, 1.1924881e-08, 0, 9.6, 1.5)
+metadata/role = "Pitch/yaw thruster, force points toward the body axis"
+
+[node name="Roll_NegY_A" type="Marker3D" parent="Propulsion/RCS" unique_id=1954969303]
+transform = Transform3D(0.70710677, 0.70710677, -3.090862e-08, 0, -4.371139e-08, -1, -0.70710677, 0.70710677, -3.090862e-08, 1.0607, 9.6, -1.0607)
+metadata/role = "Roll thruster, tangential force"
+metadata/torque_axis = "-Y"
+
+[node name="Roll_NegY_B" type="Marker3D" parent="Propulsion/RCS" unique_id=1998559765]
+transform = Transform3D(-0.7071068, -0.7071067, 3.0908616e-08, 0, -4.371139e-08, -1, 0.7071067, -0.7071068, 3.090862e-08, -1.0607, 9.6, 1.0607)
+metadata/role = "Roll thruster, tangential force"
+metadata/torque_axis = "-Y"
+
+[node name="Roll_PosY_A" type="Marker3D" parent="Propulsion/RCS" unique_id=900103570]
+transform = Transform3D(-0.70710677, -0.70710677, -3.090862e-08, 0, -4.371139e-08, 1, -0.70710677, 0.70710677, 3.090862e-08, -1.0607, 9.6, -1.0607)
+metadata/role = "Roll thruster, tangential force"
+metadata/torque_axis = "+Y"
+
+[node name="Roll_PosY_B" type="Marker3D" parent="Propulsion/RCS" unique_id=1879617754]
+transform = Transform3D(0.70710665, 0.7071069, 3.0908623e-08, 0, -4.371139e-08, 1, 0.7071069, -0.70710665, -3.0908613e-08, 1.0607, 9.6, 1.0607)
+metadata/role = "Roll thruster, tangential force"
+metadata/torque_axis = "+Y"
+
+[node name="Aerodynamics" type="Node3D" parent="." unique_id=1226984418]
+
+[node name="GridFin_PX" type="Node3D" parent="Aerodynamics" unique_id=577439522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 8, 0)
+script = ExtResource("1_tfframe")
+frame_id = "grid_fin_px_link"
+metadata/role = "Grid fin hinge, deflect about local X"
+metadata/range_deg = 30.0
+metadata/encoder = "position"
+
+[node name="Fin" type="MeshInstance3D" parent="Aerodynamics/GridFin_PX" unique_id=173927546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("m_fin")
+
+[node name="FinEncoder" type="Node3D" parent="Aerodynamics/GridFin_PX" unique_id=201270859]
+metadata/sensor = "hinge angle placeholder"
+
+[node name="GridFin_NZ" type="Node3D" parent="Aerodynamics" unique_id=218839692]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 8, -1.5)
+script = ExtResource("1_tfframe")
+frame_id = "grid_fin_py_link"
+metadata/role = "Grid fin hinge, deflect about local X"
+metadata/range_deg = 30.0
+metadata/encoder = "position"
+
+[node name="Fin" type="MeshInstance3D" parent="Aerodynamics/GridFin_NZ" unique_id=2130119047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("m_fin")
+
+[node name="FinEncoder" type="Node3D" parent="Aerodynamics/GridFin_NZ" unique_id=776061162]
+metadata/sensor = "hinge angle placeholder"
+
+[node name="GridFin_NX" type="Node3D" parent="Aerodynamics" unique_id=986477203]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.5, 8, 0)
+script = ExtResource("1_tfframe")
+frame_id = "grid_fin_nx_link"
+metadata/role = "Grid fin hinge, deflect about local X"
+metadata/range_deg = 30.0
+metadata/encoder = "position"
+
+[node name="Fin" type="MeshInstance3D" parent="Aerodynamics/GridFin_NX" unique_id=217656186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("m_fin")
+
+[node name="FinEncoder" type="Node3D" parent="Aerodynamics/GridFin_NX" unique_id=2072616701]
+metadata/sensor = "hinge angle placeholder"
+
+[node name="GridFin_PZ" type="Node3D" parent="Aerodynamics" unique_id=1716539459]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 8, 1.5)
+script = ExtResource("1_tfframe")
+frame_id = "grid_fin_ny_link"
+metadata/role = "Grid fin hinge, deflect about local X"
+metadata/range_deg = 30.0
+metadata/encoder = "position"
+
+[node name="Fin" type="MeshInstance3D" parent="Aerodynamics/GridFin_PZ" unique_id=1400436834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+mesh = SubResource("m_fin")
+
+[node name="FinEncoder" type="Node3D" parent="Aerodynamics/GridFin_PZ" unique_id=1124058630]
+metadata/sensor = "hinge angle placeholder"
+
+[node name="LandingGear" type="Node3D" parent="." unique_id=561603898]
+
+[node name="Leg_1" type="Node3D" parent="LandingGear" unique_id=2068198462]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 1.0607, -8.5, -1.0607)
+script = ExtResource("1_tfframe")
+frame_id = "leg_1_hinge_link"
+metadata/role = "Leg hinge (deployed pose shown). Rotate about local Z to stow/deploy"
+metadata/azimuth_deg = 45
+
+[node name="Strut" type="MeshInstance3D" parent="LandingGear/Leg_1" unique_id=166803983]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, 1.7207, -2.4575, 0)
+mesh = SubResource("m_leg")
+
+[node name="FootPad" type="MeshInstance3D" parent="LandingGear/Leg_1" unique_id=388265880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+mesh = SubResource("m_foot")
+
+[node name="HingeEncoder" type="Node3D" parent="LandingGear/Leg_1" unique_id=1789855929]
+metadata/sensor = "leg deployment angle placeholder"
+
+[node name="FootLoadCell" type="Node3D" parent="LandingGear/Leg_1" unique_id=697125804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+metadata/sensor = "axial load cell placeholder"
+
+[node name="FootContact" type="Area3D" parent="LandingGear/Leg_1" unique_id=281463066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.8649, 0)
+collision_layer = 0
+monitorable = false
+metadata/sensor = "touchdown contact switch (reads overlaps with world layer)"
+
+[node name="Shape" type="CollisionShape3D" parent="LandingGear/Leg_1/FootContact" unique_id=822179466]
+shape = SubResource("s_foot_sense")
+
+[node name="Leg_2" type="Node3D" parent="LandingGear" unique_id=1855992258]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -1.0607, -8.5, -1.0607)
+script = ExtResource("1_tfframe")
+frame_id = "leg_2_hinge_link"
+metadata/role = "Leg hinge (deployed pose shown). Rotate about local Z to stow/deploy"
+metadata/azimuth_deg = 135
+
+[node name="Strut" type="MeshInstance3D" parent="LandingGear/Leg_2" unique_id=930261149]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, 1.7207, -2.4575, 0)
+mesh = SubResource("m_leg")
+
+[node name="FootPad" type="MeshInstance3D" parent="LandingGear/Leg_2" unique_id=1585256866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+mesh = SubResource("m_foot")
+
+[node name="HingeEncoder" type="Node3D" parent="LandingGear/Leg_2" unique_id=986915307]
+metadata/sensor = "leg deployment angle placeholder"
+
+[node name="FootLoadCell" type="Node3D" parent="LandingGear/Leg_2" unique_id=752535210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+metadata/sensor = "axial load cell placeholder"
+
+[node name="FootContact" type="Area3D" parent="LandingGear/Leg_2" unique_id=209175110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.8649, 0)
+collision_layer = 0
+monitorable = false
+metadata/sensor = "touchdown contact switch (reads overlaps with world layer)"
+
+[node name="Shape" type="CollisionShape3D" parent="LandingGear/Leg_2/FootContact" unique_id=1446141250]
+shape = SubResource("s_foot_sense")
+
+[node name="Leg_3" type="Node3D" parent="LandingGear" unique_id=628063246]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, -1.0607, -8.5, 1.0607)
+script = ExtResource("1_tfframe")
+frame_id = "leg_3_hinge_link"
+metadata/role = "Leg hinge (deployed pose shown). Rotate about local Z to stow/deploy"
+metadata/azimuth_deg = 225
+
+[node name="Strut" type="MeshInstance3D" parent="LandingGear/Leg_3" unique_id=1076365028]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, 1.7207, -2.4575, 0)
+mesh = SubResource("m_leg")
+
+[node name="FootPad" type="MeshInstance3D" parent="LandingGear/Leg_3" unique_id=511368961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+mesh = SubResource("m_foot")
+
+[node name="HingeEncoder" type="Node3D" parent="LandingGear/Leg_3" unique_id=1873159702]
+metadata/sensor = "leg deployment angle placeholder"
+
+[node name="FootLoadCell" type="Node3D" parent="LandingGear/Leg_3" unique_id=276383412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+metadata/sensor = "axial load cell placeholder"
+
+[node name="FootContact" type="Area3D" parent="LandingGear/Leg_3" unique_id=34525008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.8649, 0)
+collision_layer = 0
+monitorable = false
+metadata/sensor = "touchdown contact switch (reads overlaps with world layer)"
+
+[node name="Shape" type="CollisionShape3D" parent="LandingGear/Leg_3/FootContact" unique_id=1938491756]
+shape = SubResource("s_foot_sense")
+
+[node name="Leg_4" type="Node3D" parent="LandingGear" unique_id=197308363]
+transform = Transform3D(0.70710665, 0, -0.7071069, 0, 1, 0, 0.7071069, 0, 0.70710665, 1.0607, -8.5, 1.0607)
+script = ExtResource("1_tfframe")
+frame_id = "leg_4_hinge_link"
+metadata/role = "Leg hinge (deployed pose shown). Rotate about local Z to stow/deploy"
+metadata/azimuth_deg = 315
+
+[node name="Strut" type="MeshInstance3D" parent="LandingGear/Leg_4" unique_id=1051586446]
+transform = Transform3D(0.81915206, -0.57357645, 0, 0.57357645, 0.81915206, 0, 0, 0, 1, 1.7207, -2.4575, 0)
+mesh = SubResource("m_leg")
+
+[node name="FootPad" type="MeshInstance3D" parent="LandingGear/Leg_4" unique_id=2113566753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+mesh = SubResource("m_foot")
+
+[node name="HingeEncoder" type="Node3D" parent="LandingGear/Leg_4" unique_id=1055199188]
+metadata/sensor = "leg deployment angle placeholder"
+
+[node name="FootLoadCell" type="Node3D" parent="LandingGear/Leg_4" unique_id=1599258326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.9149, 0)
+metadata/sensor = "axial load cell placeholder"
+
+[node name="FootContact" type="Area3D" parent="LandingGear/Leg_4" unique_id=356616806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4415, -4.8649, 0)
+collision_layer = 0
+monitorable = false
+metadata/sensor = "touchdown contact switch (reads overlaps with world layer)"
+
+[node name="Shape" type="CollisionShape3D" parent="LandingGear/Leg_4/FootContact" unique_id=1699760090]
+shape = SubResource("s_foot_sense")
+
+[node name="SensorPods" type="Node3D" parent="." unique_id=1609619127]
+
+[node name="Pod_PX" type="Node3D" parent="SensorPods" unique_id=821184614]
+metadata/role = "Outrigger sensor pod below engine plane"
+
+[node name="Arm" type="MeshInstance3D" parent="SensorPods/Pod_PX" unique_id=817081722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, -11, 0)
+mesh = SubResource("m_pod_arm")
+
+[node name="Strut" type="MeshInstance3D" parent="SensorPods/Pod_PX" unique_id=23161517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -11.85, 0)
+mesh = SubResource("m_pod_strut")
+
+[node name="Head" type="MeshInstance3D" parent="SensorPods/Pod_PX" unique_id=2089760372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -12.95, 0)
+mesh = SubResource("m_pod_head")
+
+[node name="SubViewport" type="SubViewport" parent="SensorPods/Pod_PX" unique_id=2007880399]
+render_target_clear_mode = 2
+render_target_update_mode = 0
+
+[node name="Cam_ArUco_Down_A" type="CameraSensorROS" parent="SensorPods/Pod_PX/SubViewport" unique_id=141856387]
+topic_name = "/camera/aruco_a/image_raw"
+frame_id = "cam_aruco_down_a_optical_frame"
+ipc_id = "camera_aruco_a"
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.1, -13.1, -0.08)
+fov = 90.0
+near = 0.3
+far = 500.0
+metadata/role = "Primary ArUco/pad-marker guidance camera, wide FOV"
+metadata/resolution = "1920x1080"
+metadata/fps = 60
+metadata/stereo_partner = "Cam_ArUco_Down_B"
+
+[node name="LaserRangefinder_Down_A" type="RayCast3D" parent="SensorPods/Pod_PX" unique_id=257574609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -13.1, 0.08)
+target_position = Vector3(0, -400, 0)
+script = ExtResource("5_range")
+ipc_id = "rangefinder_down_a"
+topic_name = "/rangefinder/down_a/range"
+frame_id = "rangefinder_down_a_link"
+rate_hz = 50.0
+field_of_view_rad = 0.005
+range_std_m = 0.02
+range_std_fraction = 0.001
+metadata/sensor = "narrow laser rangefinder"
+metadata/rate_hz = 100
+metadata/beam_deg = 0.3
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="SensorPods/Pod_PX" unique_id=1303236936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.1, -13.1, -0.08)
+remote_path = NodePath("../SubViewport/Cam_ArUco_Down_A")
+
+[node name="Pod_NX" type="Node3D" parent="SensorPods" unique_id=1852296553]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+metadata/role = "Outrigger sensor pod below engine plane"
+
+[node name="Arm" type="MeshInstance3D" parent="SensorPods/Pod_NX" unique_id=1469746237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, -11, 0)
+mesh = SubResource("m_pod_arm")
+
+[node name="Strut" type="MeshInstance3D" parent="SensorPods/Pod_NX" unique_id=86178419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -11.85, 0)
+mesh = SubResource("m_pod_strut")
+
+[node name="Head" type="MeshInstance3D" parent="SensorPods/Pod_NX" unique_id=724074071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -12.95, 0)
+mesh = SubResource("m_pod_head")
+
+[node name="LaserRangefinder_Down_B" type="RayCast3D" parent="SensorPods/Pod_NX" unique_id=1688156528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -13.1, 0.08)
+target_position = Vector3(0, -400, 0)
+script = ExtResource("5_range")
+ipc_id = "rangefinder_down_b"
+topic_name = "/rangefinder/down_b/range"
+frame_id = "rangefinder_down_b_link"
+rate_hz = 50.0
+field_of_view_rad = 0.005
+range_std_m = 0.02
+range_std_fraction = 0.001
+metadata/sensor = "redundant laser rangefinder"
+metadata/rate_hz = 100
+metadata/beam_deg = 0.3
+
+[node name="SubViewport" type="SubViewport" parent="SensorPods/Pod_NX" unique_id=1880794698]
+render_target_clear_mode = 2
+render_target_update_mode = 0
+
+[node name="Cam_ArUco_Down_B" type="CameraSensorROS" parent="SensorPods/Pod_NX/SubViewport" unique_id=2064942114]
+topic_name = "/camera/aruco_b/image_raw"
+frame_id = "cam_aruco_down_b_optical_frame"
+ipc_id = "camera_aruco_b"
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -2.1, -13.1, 0.080000184)
+fov = 90.0
+near = 0.3
+far = 500.0
+metadata/role = "Redundant ArUco camera; forms ~4.2 m stereo baseline with Cam_ArUco_Down_A for depth"
+metadata/resolution = "1920x1080"
+metadata/fps = 60
+metadata/stereo_partner = "Cam_ArUco_Down_A"
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="SensorPods/Pod_NX" unique_id=7116951]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.1, -13.1, -0.08)
+remote_path = NodePath("../SubViewport/Cam_ArUco_Down_B")
+
+[node name="Pod_PZ" type="Node3D" parent="SensorPods" unique_id=1009297578]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 0, 0, 0)
+metadata/role = "Outrigger sensor pod below engine plane"
+
+[node name="Arm" type="MeshInstance3D" parent="SensorPods/Pod_PZ" unique_id=1149023677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, -11, 0)
+mesh = SubResource("m_pod_arm")
+
+[node name="Strut" type="MeshInstance3D" parent="SensorPods/Pod_PZ" unique_id=2059151331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -11.85, 0)
+mesh = SubResource("m_pod_strut")
+
+[node name="Head" type="MeshInstance3D" parent="SensorPods/Pod_PZ" unique_id=1623568927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -12.95, 0)
+mesh = SubResource("m_pod_head")
+
+[node name="SubViewport" type="SubViewport" parent="SensorPods/Pod_PZ" unique_id=898041708]
+render_target_clear_mode = 2
+render_target_update_mode = 0
+
+[node name="Cam_OpticalFlow_Down" type="CameraSensorROS" parent="SensorPods/Pod_PZ/SubViewport" unique_id=743660500]
+topic_name = "/camera/optical/image_raw"
+frame_id = "cam_optical_flow_down_optical_frame"
+ipc_id = "camera_optical"
+transform = Transform3D(1.1924881e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.1924881e-08, -5.2125306e-16, 0.08000002, -13.1, 2.1)
+fov = 25.0
+near = 0.3
+far = 300.0
+metadata/role = "Narrow optical-flow camera for ground-relative velocity"
+metadata/resolution = "640x480"
+metadata/fps = 200
+
+[node name="FlashLidar_Down" type="Node3D" parent="SensorPods/Pod_PZ" unique_id=2057665502]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.1, -13.1, 0.08)
+metadata/sensor = "flash lidar / hazard + terrain relative nav placeholder"
+metadata/fov_deg = 30
+metadata/rate_hz = 20
+metadata/range_m = 500
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="SensorPods/Pod_PZ" unique_id=780206537]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 2.1, -13.1, -0.08)
+remote_path = NodePath("../SubViewport/Cam_OpticalFlow_Down")
+
+[node name="Pod_NZ" type="Node3D" parent="SensorPods" unique_id=1499514871]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+metadata/role = "Outrigger sensor pod below engine plane"
+
+[node name="Arm" type="MeshInstance3D" parent="SensorPods/Pod_NZ" unique_id=814470093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, -11, 0)
+mesh = SubResource("m_pod_arm")
+
+[node name="Strut" type="MeshInstance3D" parent="SensorPods/Pod_NZ" unique_id=1179241627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -11.85, 0)
+mesh = SubResource("m_pod_strut")
+
+[node name="Head" type="MeshInstance3D" parent="SensorPods/Pod_NZ" unique_id=1063843404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -12.95, 0)
+mesh = SubResource("m_pod_head")
+
+[node name="RadarAltimeter_Down" type="RayCast3D" parent="SensorPods/Pod_NZ" unique_id=83042560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, -13.1, 0.08)
+target_position = Vector3(0, -2000, 0)
+script = ExtResource("5_range")
+ipc_id = "radar_altimeter"
+topic_name = "/radar_altimeter/range"
+frame_id = "radar_altimeter_down_link"
+field_of_view_rad = 0.35
+range_std_m = 0.1
+range_std_fraction = 0.005
+metadata/sensor = "radar altimeter placeholder"
+metadata/beam_deg = 20
+metadata/rate_hz = 50
+metadata/min_range_m = 0.3
+
+[node name="Avionics" type="Node3D" parent="." unique_id=289599937]
+
+[node name="IMU_A" type="IMUSensorROS" parent="Avionics" unique_id=768653685]
+ipc_id = "imu_a"
+topic_name = "/imu_a/data"
+frame_id = "imu_a_link"
+update_rate_hz = 60.0
+angular_velocity_noise_std = 0.00054
+linear_acceleration_noise_std = 0.0061
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+metadata/sensor = "IMU primary, at CoM"
+metadata/rate_hz = 400
+metadata/gyro_noise_dps_rtHz = 0.004
+metadata/accel_noise_ug_rtHz = 80
+metadata/gyro_bias_dph = 0.5
+
+[node name="IMU_B" type="IMUSensorROS" parent="Avionics" unique_id=1893024496]
+ipc_id = "imu_b"
+topic_name = "/imu_b/data"
+frame_id = "imu_b_link"
+update_rate_hz = 60.0
+angular_velocity_noise_std = 0.00054
+linear_acceleration_noise_std = 0.0061
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 6, 0.3)
+metadata/sensor = "IMU redundant, upper bay (lever-arm effects)"
+metadata/rate_hz = 400
+metadata/gyro_noise_dps_rtHz = 0.004
+metadata/accel_noise_ug_rtHz = 80
+metadata/gyro_bias_dph = 0.5
+
+[node name="IMU_C" type="IMUSensorROS" parent="Avionics" unique_id=1463570016]
+ipc_id = "imu_c"
+topic_name = "/imu_c/data"
+frame_id = "imu_c_link"
+update_rate_hz = 60.0
+angular_velocity_noise_std = 0.00054
+linear_acceleration_noise_std = 0.0061
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -7, -0.3)
+metadata/sensor = "IMU redundant, lower bay (lever-arm effects)"
+metadata/rate_hz = 400
+metadata/gyro_noise_dps_rtHz = 0.004
+metadata/accel_noise_ug_rtHz = 80
+metadata/gyro_bias_dph = 0.5
+
+[node name="GNSS_Primary" type="MeshInstance3D" parent="Avionics" unique_id=473931464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 11.1, 0)
+mesh = SubResource("m_gnss")
+
+[node name="Antenna" type="Node3D" parent="Avionics/GNSS_Primary" unique_id=35136370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+script = ExtResource("3_gnss")
+ipc_id = "gnss_primary"
+topic_name = "/gnss/primary/fix"
+velocity_topic_name = "/gnss/primary/vel"
+frame_id = "gnss_primary_link"
+metadata/sensor = "GNSS antenna"
+metadata/rate_hz = 10
+metadata/dual_antenna_heading = "2.5 m baseline"
+
+[node name="GNSS_Secondary" type="MeshInstance3D" parent="Avionics" unique_id=1591739702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 11.1, 0)
+mesh = SubResource("m_gnss")
+
+[node name="Antenna" type="Node3D" parent="Avionics/GNSS_Secondary" unique_id=313968148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+script = ExtResource("3_gnss")
+ipc_id = "gnss_secondary"
+topic_name = "/gnss/secondary/fix"
+velocity_topic_name = ""
+frame_id = "gnss_secondary_link"
+metadata/sensor = "GNSS antenna"
+metadata/rate_hz = 10
+metadata/dual_antenna_heading = "2.5 m baseline"
+
+[node name="Magnetometer" type="Node3D" parent="Avionics" unique_id=1165904830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+metadata/sensor = "3-axis magnetometer, far from engines"
+metadata/rate_hz = 100
+
+[node name="PitotStaticProbe" type="Node3D" parent="Avionics" unique_id=268628868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.5, 0)
+metadata/sensor = "air data probe (airspeed, AoA estimate)"
+metadata/rate_hz = 50
+
+[node name="Mesh" type="MeshInstance3D" parent="Avionics/PitotStaticProbe" unique_id=1273423629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("m_pitot")
+
+[node name="StaticPressurePort" type="Node3D" parent="Avionics" unique_id=562067582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 1.5)
+script = ExtResource("4_baro")
+metadata/sensor = "barometric altitude / static pressure"
+metadata/rate_hz = 50
+
+[node name="StarTrackerBody" type="MeshInstance3D" parent="Avionics" unique_id=1353621110]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 11.5, -1.25)
+mesh = SubResource("m_startracker")
+
+[node name="SubViewport" type="SubViewport" parent="Avionics/StarTrackerBody" unique_id=8568636]
+size = Vector2i(640, 480)
+render_target_clear_mode = 2
+render_target_update_mode = 0
+
+[node name="Cam_StarTracker" type="CameraSensorROS" parent="Avionics/StarTrackerBody/SubViewport" unique_id=522496305]
+topic_name = "/camera/star_tracker/image_raw"
+frame_id = "star_tracker_optical_frame"
+ipc_id = "camera_star_tracker"
+stream_rate_hz = 10.0
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 11.5, -1.4)
+fov = 20.0
+near = 0.3
+metadata/role = "Star tracker / coarse celestial attitude reference (ascent and coast)"
+metadata/resolution = "1024x1024"
+metadata/fps = 10
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Avionics/StarTrackerBody" unique_id=1542519348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, -0.12990381)
+remote_path = NodePath("../SubViewport/Cam_StarTracker")
+
+[node name="MassProperties" type="Node3D" parent="." unique_id=248914418]
+
+[node name="CenterOfMass" type="Marker3D" parent="MassProperties" unique_id=1027076999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+metadata/note = "Keep in sync with Rocket.center_of_mass"
+
+[node name="LOX_Tank_Centroid" type="Marker3D" parent="MassProperties" unique_id=853722584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+metadata/sensor = "level + pressure placeholder"
+
+[node name="RP1_Tank_Centroid" type="Marker3D" parent="MassProperties" unique_id=16420437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
+metadata/sensor = "level + pressure placeholder"
+
+[node name="Collision_Body" type="CollisionShape3D" parent="." unique_id=34084064]
+shape = SubResource("s_body")
+
+[node name="Collision_Fairing" type="CollisionShape3D" parent="." unique_id=904614353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13, 0)
+shape = SubResource("s_fairing")
+
+[node name="Collision_Skirt" type="CollisionShape3D" parent="." unique_id=205868321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.75, 0)
+shape = SubResource("s_skirt")
+
+[node name="Collision_Foot_1" type="CollisionShape3D" parent="." unique_id=1119742958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4941, -13.4149, -3.4941)
+shape = SubResource("s_foot")
+
+[node name="Collision_Foot_2" type="CollisionShape3D" parent="." unique_id=1279271610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4941, -13.4149, -3.4941)
+shape = SubResource("s_foot")
+
+[node name="Collision_Foot_3" type="CollisionShape3D" parent="." unique_id=1514345262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4941, -13.4149, 3.4941)
+shape = SubResource("s_foot")
+
+[node name="Collision_Foot_4" type="CollisionShape3D" parent="." unique_id=1339493620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4941, -13.4149, 3.4941)
+shape = SubResource("s_foot")
+
+[node name="Actuators" type="Node" parent="." unique_id=406741657]
+script = ExtResource("2_actuators")
+metadata/role = "Actuator models: ROS ActuatorCommand -> engine transients, joint rate limits, RCS PWM -> RocketPhysics; publishes /joint_states and /actuator_state"
+
+[node name="CommandSubscriber" type="ChannelSubscriberROS" parent="Actuators" unique_id=1465374826]
+ipc_id = "actuator_command"
+
+[node name="JointStatePublisher" type="ChannelPublisherROS" parent="Actuators" unique_id=911094827]
+ipc_id = "joint_states"
+topic_name = "/joint_states"
+
+[node name="ActuatorStatePublisher" type="ChannelPublisherROS" parent="Actuators" unique_id=1013291531]
+ipc_id = "actuator_state"
+topic_name = "/actuator_state"
+
+[node name="GroundTruth" type="Node" parent="." unique_id=2076901747]
+script = ExtResource("6_truth")
+metadata/role = "Exact pose and velocity as nav_msgs/Odometry (/ground_truth/odom, map -> base_link): development oracle, plots and checks"
+
+[node name="Failure" type="Node" parent="." unique_id=1579488101]
+script = ExtResource("7_failure")
+metadata/role = "Vehicle-loss detection (hard landing, body impact, tip-over, legs stowed) -> RocketPhysics.destroy() + RocketExplosion"

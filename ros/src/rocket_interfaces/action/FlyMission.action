@@ -1,0 +1,24 @@
+# Fly to a geodetic target, meet it at apogee, then return and land on the launch pad.
+# Served by rocket_guidance.
+
+# Goal
+float64 target_latitude_deg
+float64 target_longitude_deg
+float64 target_altitude_m     # above the WGS-84 ellipsoid, as in sensor_msgs/NavSatFix
+float32 tolerance_m           # radius of the sphere around the target that counts as reached
+---
+# Result
+bool success                  # target reached within tolerance and a safe landing on the pad
+bool target_reached
+float32 target_miss_m         # closest approach to the target
+float32 landing_error_m       # horizontal distance from the pad centre at touchdown
+float32 touchdown_speed_mps
+float32 touchdown_tilt_deg
+float32 propellant_left_kg
+uint8 final_phase             # rocket_interfaces/MissionStatus PHASE_* value
+string message
+---
+# Feedback
+MissionStatus status
+float32 distance_to_target_m
+float32 distance_to_pad_m

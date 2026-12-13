@@ -1,0 +1,15 @@
+{
+  "description": "Hop flight tests (M3), flown in Godot on the state estimate by `pixi run test-sim hop`.",
+  "kind": "hop",
+  "liftoff_timeout_s": 20.0,
+  "expect": {"outcome": "landed", "vertical_max": 3.0, "vertical_min": 0.3, "lateral_max": 1.0, "tilt_max": 3.0, "offset_max": 10.0},
+  "cases": [
+    {"name": "100 m hop", "apex": 100},
+    {"name": "100 m hop, 6.7 m/s wind", "apex": 100, "wind": [6, -3]},
+    {"name": "100 m hop, rotated 40 deg on the pad", "apex": 100, "yaw0_deg": 40},
+    {"name": "300 m hop", "apex": 300},
+    {"name": "engine 5 % weaker than modelled", "apex": 100, "thrust_scale": 0.95},
+    {"name": "ignition 0.1 s later than modelled", "apex": 100, "ignition_delay_s": 0.45},
+    {"name": "8 m/s wind and a 5 % stronger engine", "apex": 100, "wind": [8, 0], "thrust_scale": 1.05}
+  ]
+}

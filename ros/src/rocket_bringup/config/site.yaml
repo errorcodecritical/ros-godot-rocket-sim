@@ -1,0 +1,15 @@
+# Launch and landing site. The "map" frame is East-North-Up with its origin at the
+# landing-pad centre (pad surface). Keep in sync with the GeoReference node in world.tscn
+# (the recording's godot_meta.json stores Godot's values; `pixi run check sensors`
+# compares them).
+#
+# Landing Zone 1, Cape Canaveral (SpaceX, 2015-2025; coordinates from The Space Devs).
+site:
+  name: LZ-1
+  latitude_deg: 28.485712
+  longitude_deg: -80.542963
+  # Pad surface about 3 m above mean sea level; the EGM96 geoid lies about 29 m below
+  # the WGS-84 ellipsoid here, so the ellipsoidal height (what GNSS reports) is ~ -26 m.
+  ellipsoid_height_m: -26.0
+  msl_height_m: 3.0
+  map_frame: map

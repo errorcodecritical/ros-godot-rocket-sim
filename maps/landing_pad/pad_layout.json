@@ -1,0 +1,215 @@
+{
+  "dictionary": "DICT_4X4_50",
+  "marker_cells": 4,
+  "border_bits": 1,
+  "quiet_zone_cells": 1,
+  "frame": "ENU at the pad centre (= map frame); marker x east, y north, z up at yaw 0",
+  "size_note": "size_m is the black square's edge; textures include the quiet zone",
+  "pad_radius_m": 43.0,
+  "markers": [
+    {
+      "id": 0,
+      "size_m": 1.0,
+      "center_enu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_0.png"
+    },
+    {
+      "id": 1,
+      "size_m": 1.0,
+      "center_enu": [
+        2.7716,
+        1.1481,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_1.png"
+    },
+    {
+      "id": 2,
+      "size_m": 1.0,
+      "center_enu": [
+        1.1481,
+        2.7716,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_2.png"
+    },
+    {
+      "id": 3,
+      "size_m": 1.0,
+      "center_enu": [
+        -1.1481,
+        2.7716,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_3.png"
+    },
+    {
+      "id": 4,
+      "size_m": 1.0,
+      "center_enu": [
+        -2.7716,
+        1.1481,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_4.png"
+    },
+    {
+      "id": 5,
+      "size_m": 1.0,
+      "center_enu": [
+        -2.7716,
+        -1.1481,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_5.png"
+    },
+    {
+      "id": 6,
+      "size_m": 1.0,
+      "center_enu": [
+        -1.1481,
+        -2.7716,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_6.png"
+    },
+    {
+      "id": 7,
+      "size_m": 1.0,
+      "center_enu": [
+        1.1481,
+        -2.7716,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_7.png"
+    },
+    {
+      "id": 8,
+      "size_m": 1.0,
+      "center_enu": [
+        2.7716,
+        -1.1481,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "touchdown",
+      "texture": "markers/aruco_8.png"
+    },
+    {
+      "id": 10,
+      "size_m": 3.5,
+      "center_enu": [
+        6.364,
+        6.364,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "mid",
+      "texture": "markers/aruco_10.png"
+    },
+    {
+      "id": 11,
+      "size_m": 3.5,
+      "center_enu": [
+        -6.364,
+        6.364,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "mid",
+      "texture": "markers/aruco_11.png"
+    },
+    {
+      "id": 12,
+      "size_m": 3.5,
+      "center_enu": [
+        -6.364,
+        -6.364,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "mid",
+      "texture": "markers/aruco_12.png"
+    },
+    {
+      "id": 13,
+      "size_m": 3.5,
+      "center_enu": [
+        6.364,
+        -6.364,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "mid",
+      "texture": "markers/aruco_13.png"
+    },
+    {
+      "id": 20,
+      "size_m": 12.0,
+      "center_enu": [
+        24.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "high",
+      "texture": "markers/aruco_20.png"
+    },
+    {
+      "id": 21,
+      "size_m": 12.0,
+      "center_enu": [
+        0.0,
+        24.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "high",
+      "texture": "markers/aruco_21.png"
+    },
+    {
+      "id": 22,
+      "size_m": 12.0,
+      "center_enu": [
+        -24.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "high",
+      "texture": "markers/aruco_22.png"
+    },
+    {
+      "id": 23,
+      "size_m": 12.0,
+      "center_enu": [
+        -0.0,
+        -24.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "tier": "high",
+      "texture": "markers/aruco_23.png"
+    }
+  ]
+}

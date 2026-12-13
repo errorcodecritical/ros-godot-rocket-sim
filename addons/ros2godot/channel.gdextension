@@ -1,0 +1,10 @@
+[configuration]
+
+entry_symbol = "channel_library_init"
+compatibility_minimum = "4.7"
+reloadable = false
+
+[libraries]
+
+linux.debug.x86_64 = "res://addons/ros2godot/bin/libchannel.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://addons/ros2godot/bin/libchannel.linux.template_release.x86_64.so"

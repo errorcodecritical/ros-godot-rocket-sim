@@ -1,0 +1,795 @@
+Panels:
+  - Class: rviz_common/Displays
+    Help Height: 70
+    Name: Displays
+    Property Tree Widget:
+      Expanded:
+        - /TF1
+      Splitter Ratio: 0.5
+    Tree Height: 186
+  - Class: rviz_common/Views
+    Expanded:
+      - /Current View1
+    Name: Views
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.5
+      Cell Size: 10
+      Class: rviz_default_plugins/Grid
+      Color: 160; 160; 164
+      Enabled: true
+      Line Style:
+        Line Width: 0.029999999329447746
+        Value: Lines
+      Name: Grid
+      Normal Cell Count: 0
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Plane: XY
+      Plane Cell Count: 20
+      Reference Frame: map
+      Value: true
+    - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: true
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+        base_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        cam_aruco_down_a_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cam_aruco_down_a_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cam_aruco_down_b_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cam_aruco_down_b_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cam_optical_flow_down_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        cam_optical_flow_down_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        com_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_center_chamber_pressure_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_center_gimbal_x_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_center_gimbal_y_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        engine_center_thrust_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_outer_nx_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        engine_outer_nx_thrust_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_outer_ny_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        engine_outer_ny_thrust_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_outer_px_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        engine_outer_px_thrust_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        engine_outer_py_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        engine_outer_py_thrust_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        flash_lidar_down_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        gnss_primary_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        gnss_secondary_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        grid_fin_nx_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        grid_fin_ny_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        grid_fin_px_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        grid_fin_py_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        imu_a_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        imu_b_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        imu_c_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_1_foot_contact_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_1_hinge_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        leg_1_load_cell_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_2_foot_contact_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_2_hinge_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        leg_2_load_cell_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_3_foot_contact_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_3_hinge_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        leg_3_load_cell_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_4_foot_contact_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        leg_4_hinge_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        leg_4_load_cell_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        lox_tank_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        magnetometer_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        pitot_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        radar_altimeter_down_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rangefinder_down_a_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rangefinder_down_b_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_pitchyaw_nx_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_pitchyaw_ny_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_pitchyaw_px_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_pitchyaw_py_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_roll_ccw_a_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_roll_ccw_b_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_roll_cw_a_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rcs_roll_cw_b_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        rp1_tank_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        sensor_pod_nx_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        sensor_pod_ny_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        sensor_pod_px_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        sensor_pod_py_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        star_tracker_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        star_tracker_optical_frame:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+        static_pressure_link:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: Vehicle
+      TF Prefix: ""
+      Update Interval: 0
+      Value: true
+      Visual Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Pad markers (seen = bright)
+      Namespaces:
+        pad: true
+        pad_ids: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /pad/markers
+      Value: true
+    - Alpha: 1
+      Axes Length: 3
+      Axes Radius: 0.20000000298023224
+      Class: rviz_default_plugins/PoseWithCovariance
+      Color: 255; 25; 0
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.5
+          Color: 255; 230; 0
+          Scale: 3
+          Value: true
+        Value: true
+      Enabled: true
+      Head Length: 0.30000001192092896
+      Head Radius: 0.10000000149011612
+      Name: Pad fix (base_link)
+      Shaft Length: 1
+      Shaft Radius: 0.05000000074505806
+      Shape: Axes
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /pad/pose
+      Value: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz_default_plugins/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: true
+      Keep: 1
+      Name: Estimate (/odometry/filtered)
+      Position Tolerance: 0.10000000149011612
+      Shape:
+        Alpha: 1
+        Axes Length: 4
+        Axes Radius: 0.25
+        Color: 255; 25; 0
+        Head Length: 0.30000001192092896
+        Head Radius: 0.10000000149011612
+        Shaft Length: 1
+        Shaft Radius: 0.05000000074505806
+        Value: Axes
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /odometry/filtered
+      Value: true
+    - Angle Tolerance: 0.10000000149011612
+      Class: rviz_default_plugins/Odometry
+      Covariance:
+        Orientation:
+          Alpha: 0.5
+          Color: 255; 255; 127
+          Color Style: Unique
+          Frame: Local
+          Offset: 1
+          Scale: 1
+          Value: true
+        Position:
+          Alpha: 0.30000001192092896
+          Color: 204; 51; 204
+          Scale: 1
+          Value: true
+        Value: true
+      Enabled: false
+      Keep: 1
+      Name: Ground truth
+      Position Tolerance: 0.10000000149011612
+      Shape:
+        Alpha: 1
+        Axes Length: 4
+        Axes Radius: 0.15000000596046448
+        Color: 255; 25; 0
+        Head Length: 0.30000001192092896
+        Head Radius: 0.10000000149011612
+        Shaft Length: 1
+        Shaft Radius: 0.05000000074505806
+        Value: Axes
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /ground_truth/odom
+      Value: false
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: ArUco A detections
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/aruco_a/debug
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Name: ArUco B detections
+      Normalize Range: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /camera/aruco_b/debug
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        base_link:
+          Value: true
+        cam_aruco_down_a_link:
+          Value: true
+        cam_aruco_down_a_optical_frame:
+          Value: true
+        cam_aruco_down_b_link:
+          Value: true
+        cam_aruco_down_b_optical_frame:
+          Value: true
+        cam_optical_flow_down_link:
+          Value: true
+        cam_optical_flow_down_optical_frame:
+          Value: true
+        com_link:
+          Value: true
+        engine_center_chamber_pressure_link:
+          Value: true
+        engine_center_gimbal_x_link:
+          Value: true
+        engine_center_gimbal_y_link:
+          Value: true
+        engine_center_thrust_link:
+          Value: true
+        engine_outer_nx_link:
+          Value: true
+        engine_outer_nx_thrust_link:
+          Value: true
+        engine_outer_ny_link:
+          Value: true
+        engine_outer_ny_thrust_link:
+          Value: true
+        engine_outer_px_link:
+          Value: true
+        engine_outer_px_thrust_link:
+          Value: true
+        engine_outer_py_link:
+          Value: true
+        engine_outer_py_thrust_link:
+          Value: true
+        flash_lidar_down_link:
+          Value: true
+        gnss_primary_link:
+          Value: true
+        gnss_secondary_link:
+          Value: true
+        grid_fin_nx_link:
+          Value: true
+        grid_fin_ny_link:
+          Value: true
+        grid_fin_px_link:
+          Value: true
+        grid_fin_py_link:
+          Value: true
+        imu_a_link:
+          Value: true
+        imu_b_link:
+          Value: true
+        imu_c_link:
+          Value: true
+        leg_1_foot_contact_link:
+          Value: true
+        leg_1_hinge_link:
+          Value: true
+        leg_1_load_cell_link:
+          Value: true
+        leg_2_foot_contact_link:
+          Value: true
+        leg_2_hinge_link:
+          Value: true
+        leg_2_load_cell_link:
+          Value: true
+        leg_3_foot_contact_link:
+          Value: true
+        leg_3_hinge_link:
+          Value: true
+        leg_3_load_cell_link:
+          Value: true
+        leg_4_foot_contact_link:
+          Value: true
+        leg_4_hinge_link:
+          Value: true
+        leg_4_load_cell_link:
+          Value: true
+        lox_tank_link:
+          Value: true
+        magnetometer_link:
+          Value: true
+        map:
+          Value: true
+        pitot_link:
+          Value: true
+        radar_altimeter_down_link:
+          Value: true
+        rangefinder_down_a_link:
+          Value: true
+        rangefinder_down_b_link:
+          Value: true
+        rcs_pitchyaw_nx_link:
+          Value: true
+        rcs_pitchyaw_ny_link:
+          Value: true
+        rcs_pitchyaw_px_link:
+          Value: true
+        rcs_pitchyaw_py_link:
+          Value: true
+        rcs_roll_ccw_a_link:
+          Value: true
+        rcs_roll_ccw_b_link:
+          Value: true
+        rcs_roll_cw_a_link:
+          Value: true
+        rcs_roll_cw_b_link:
+          Value: true
+        rp1_tank_link:
+          Value: true
+        sensor_pod_nx_link:
+          Value: true
+        sensor_pod_ny_link:
+          Value: true
+        sensor_pod_px_link:
+          Value: true
+        sensor_pod_py_link:
+          Value: true
+        star_tracker_link:
+          Value: true
+        star_tracker_optical_frame:
+          Value: true
+        static_pressure_link:
+          Value: true
+      Marker Scale: 1
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        map:
+          base_link:
+            com_link:
+              {}
+            engine_center_gimbal_x_link:
+              engine_center_gimbal_y_link:
+                engine_center_chamber_pressure_link:
+                  {}
+                engine_center_thrust_link:
+                  {}
+            engine_outer_nx_link:
+              engine_outer_nx_thrust_link:
+                {}
+            engine_outer_ny_link:
+              engine_outer_ny_thrust_link:
+                {}
+            engine_outer_px_link:
+              engine_outer_px_thrust_link:
+                {}
+            engine_outer_py_link:
+              engine_outer_py_thrust_link:
+                {}
+            gnss_primary_link:
+              {}
+            gnss_secondary_link:
+              {}
+            grid_fin_nx_link:
+              {}
+            grid_fin_ny_link:
+              {}
+            grid_fin_px_link:
+              {}
+            grid_fin_py_link:
+              {}
+            imu_a_link:
+              {}
+            imu_b_link:
+              {}
+            imu_c_link:
+              {}
+            leg_1_hinge_link:
+              leg_1_foot_contact_link:
+                {}
+              leg_1_load_cell_link:
+                {}
+            leg_2_hinge_link:
+              leg_2_foot_contact_link:
+                {}
+              leg_2_load_cell_link:
+                {}
+            leg_3_hinge_link:
+              leg_3_foot_contact_link:
+                {}
+              leg_3_load_cell_link:
+                {}
+            leg_4_hinge_link:
+              leg_4_foot_contact_link:
+                {}
+              leg_4_load_cell_link:
+                {}
+            lox_tank_link:
+              {}
+            magnetometer_link:
+              {}
+            pitot_link:
+              {}
+            rcs_pitchyaw_nx_link:
+              {}
+            rcs_pitchyaw_ny_link:
+              {}
+            rcs_pitchyaw_px_link:
+              {}
+            rcs_pitchyaw_py_link:
+              {}
+            rcs_roll_ccw_a_link:
+              {}
+            rcs_roll_ccw_b_link:
+              {}
+            rcs_roll_cw_a_link:
+              {}
+            rcs_roll_cw_b_link:
+              {}
+            rp1_tank_link:
+              {}
+            sensor_pod_nx_link:
+              cam_aruco_down_b_link:
+                cam_aruco_down_b_optical_frame:
+                  {}
+              rangefinder_down_b_link:
+                {}
+            sensor_pod_ny_link:
+              cam_optical_flow_down_link:
+                cam_optical_flow_down_optical_frame:
+                  {}
+              flash_lidar_down_link:
+                {}
+            sensor_pod_px_link:
+              cam_aruco_down_a_link:
+                cam_aruco_down_a_optical_frame:
+                  {}
+              rangefinder_down_a_link:
+                {}
+            sensor_pod_py_link:
+              radar_altimeter_down_link:
+                {}
+            star_tracker_link:
+              star_tracker_optical_frame:
+                {}
+            static_pressure_link:
+              {}
+      Update Interval: 0
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 28.34465980529785
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.05999999865889549
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.28144073486328125
+        Y: -1.4471265077590942
+        Z: 4.347284317016602
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05000000074505806
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.009999999776482582
+      Pitch: 0.3300001919269562
+      Target Frame: base_link
+      Value: Orbit (rviz_default_plugins)
+      Yaw: 1.5200016498565674
+    Saved: ~
+Window Geometry:
+  ArUco A detections:
+    collapsed: false
+  ArUco B detections:
+    collapsed: false
+  Displays:
+    collapsed: false
+  Height: 1011
+  Hide Left Dock: false
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd00000001000000000000018700000399fc0200000004fb000000240041007200550063006f0020004100200064006500740065006300740069006f006e0073010000003d000000bd0000001600fffffffb000000240041007200550063006f0020004200200064006500740065006300740069006f006e00730100000100000000be0000001600fffffffb000000100044006900730070006c00610079007301000001c40000013d000000c900fffffffb0000000a005600690065007700730100000307000000cf000000a400ffffff000005b10000039900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  Views:
+    collapsed: false
+  Width: 1854
+  X: 66
+  Y: 32

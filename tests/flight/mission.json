@@ -1,0 +1,21 @@
+{
+  "description": "FlyMission flight tests (M4/M5), flown in Godot on the state estimate by `pixi run test-sim mission`. Limits: FSW-M04/M05; refused goals: FSW-M01/M02.",
+  "kind": "mission",
+  "tolerance_m": 25.0,
+  "liftoff_timeout_s": 20.0,
+  "expect": {"outcome": "landed", "vertical_max": 3.0, "lateral_max": 2.5, "tilt_max": 8.0, "offset_max": 20.0, "target": true},
+  "cases": [
+    {"name": "reference 150 m east, 300 m up", "target": [150, 0, 300]},
+    {"name": "north-east, 400 m", "target": [100, 100, 400]},
+    {"name": "envelope edge: 200 m south, 600 m", "target": [0, -200, 600]},
+    {"name": "north-west, 350 m", "target": [-120, 80, 350]},
+    {"name": "short and low: 60 m, 250 m", "target": [60, 0, 250]},
+    {"name": "straight up, no boostback", "target": [0, 0, 400]},
+    {"name": "3.6 m/s crosswind (no wind estimate: on the pad is the bar)", "target": [120, 60, 400], "wind": [3, -2], "expect": {"offset_max": 43.0}},
+    {"name": "cancel in the ascent: return to the pad", "target": [150, 0, 400], "cancel_at_s": 12.0, "expect": {"offset_max": 25.0}},
+    {"name": "engine 3 % weaker than modelled", "target": [150, 0, 300], "thrust_scale": 0.97},
+    {"name": "ignition 0.1 s later than modelled", "target": [150, 0, 300], "ignition_delay_s": 0.45},
+    {"name": "refused: only two ignitions left", "target": [150, 0, 300], "ignitions_left": 2, "expect": {"outcome": "refused"}},
+    {"name": "refused: target outside the envelope", "target": [300, 0, 300], "expect": {"outcome": "refused"}}
+  ]
+}

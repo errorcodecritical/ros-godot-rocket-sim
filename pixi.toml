@@ -1,0 +1,71 @@
+[workspace]
+name = "ros4godot"
+description = "Godot and ROS 2 Jazzy integration demo"
+channels = ["https://prefix.dev/robostack-jazzy", "conda-forge"]
+platforms = ["linux-64"]
+
+[activation.env]
+RMW_IMPLEMENTATION = "rmw_cyclonedds_cpp"
+ROS_DISTRO = "jazzy"
+
+[tasks]
+# --- GDExtension build (CMake + Ninja, godot-cpp fetched on first configure) ---
+configure = { cmd = "cmake -S . -B build/template_debug -G Ninja -DGODOTCPP_TARGET=template_debug", description = "Configure the debug extension build" }
+build = { cmd = "cmake --build build/template_debug", depends-on = ["configure"], description = "Build all extensions (template_debug) into addons/ros2godot/bin" }
+configure-release = { cmd = "cmake -S . -B build/template_release -G Ninja -DGODOTCPP_TARGET=template_release", description = "Configure the release extension build" }
+build-release = { cmd = "cmake --build build/template_release", depends-on = ["configure-release"], description = "Build all extensions (template_release)" }
+clean = { cmd = "rm -rf build addons/ros2godot/bin/*.so", description = "Remove build trees and built libraries" }
+test-ipc = { cmd = "cmake --build build/template_debug --target channel_ipc_test && build/template_debug/channel_ipc_test selftest", depends-on = ["configure-tests"], description = "Build and run the shared-memory channel tests (no Godot needed)" }
+configure-tests = { cmd = "cmake -S . -B build/template_debug -G Ninja -DGODOTCPP_TARGET=template_debug -DROS2GODOT_BUILD_TESTS=ON", description = "Configure the debug build with the IPC test programs" }
+
+# --- ROS 2 workspace (ros/src, colcon). Python packages are symlink-installed, so
+#     edits to nodes take effect without rebuilding; rebuild after changing messages,
+#     package.xml/setup.py or launch files. The tasks below build it on first use.
+ros-build = { cmd = "colcon build --symlink-install --cmake-args -G Ninja -DBUILD_TESTING=OFF", cwd = "ros", description = "Build the ROS 2 workspace in ros/ (packages in ros/src)" }
+ros-clean = { cmd = "rm -rf ros/build ros/install ros/log", description = "Remove the ROS 2 workspace build, install and log trees" }
+
+# --- Simulation (extra args are forwarded, e.g. `pixi run sim lidar:=false`) ---
+sim = { cmd = "bash ros/ws.sh ros2 launch rocket_bringup sim.launch.py", description = "Start all Godot<->ROS bridges and robot_state_publisher" }
+sim-gui = { cmd = "bash ros/ws.sh ros2 launch rocket_bringup sim.launch.py rviz:=true plots:=true", description = "Same as sim, plus RViz2 and the sensor dashboard" }
+plots = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools dashboard", description = "Sensor dashboard only (IMU/camera/LiDAR/clock plots)" }
+record = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools record", description = "Record all sensor topics + Godot ground truth to recordings/ (default 60 s sim time)" }
+check = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools check", description = "Check a recording against ground truth: `pixi run check [imu|cameras|actuators|sensors|mission] [recordings/<run>]` (newest, all checks by default)" }
+make-pad = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools make_pad", description = "Regenerate the landing pad ArUco markers and layout (maps/landing_pad/)" }
+campaign-report = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools campaign_report", description = "Report of a Godot test campaign (M6): `pixi run campaign-report <name>` -> recordings/montecarlo/<name>/report.md, montecarlo.png" }
+test-py = { cmd = "bash ros/ws.sh python -m pytest -q ros/src/rocket_common/test ros/src/rocket_sim_tools/test ros/src/rocket_guidance/test ros/src/rocket_estimation/test ros/src/rocket_perception/test", description = "Python unit tests (no simulation): geodesy, recording checks, guidance and estimator building blocks, pad detector" }
+campaign = { cmd = "bash scripts/campaign.sh", description = "Dispersed mission campaign in Godot (M6), runs one after another: `pixi run campaign <name> [runs] [godot args]` -> recordings/montecarlo/<name>/" }
+test-sim = { cmd = "bash scripts/test_sim.sh", description = "Flight tests in Godot (needs a display and Godot as `godot` or $GODOT): `pixi run test-sim [mission] [hop]`; results in recordings/tests/" }
+hop = { cmd = "bash ros/ws.sh ros2 launch rocket_bringup hop.launch.py", description = "Fly the M3 hop (controller + hop guidance; needs `pixi run sim` and Godot): `pixi run hop apex_height_m:=100`" }
+mission = { cmd = "bash ros/ws.sh ros2 launch rocket_bringup mission.launch.py", description = "Start the M4 FlyMission action server and controller (needs `pixi run sim` and Godot)" }
+actuator-test = { cmd = "bash ros/ws.sh ros2 run rocket_sim_tools actuator_test", description = "Play a scripted ActuatorCommand profile: `pixi run actuator-test [--profile surfaces|static_fire]`" }
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-dev-tools = ">=1.0.3,<2"
+cython = ">=3.2.9,<4"
+meson = ">=1.12,<2"
+ninja = "*"
+beautifulsoup4 = "*"
+lxml = "*"
+tqdm = "*"
+wget = "*"
+pip = ">=26.2.2,<27"
+ros-jazzy-rviz2 = ">=14.1.24,<15"
+ros-jazzy-xacro = ">=2.1.1,<3"
+trimesh = ">=5.2.2,<6"
+scipy = ">=1.18.1,<2"
+cmake = ">=3.28"
+cxx-compiler = "*"
+pyqtgraph = ">=0.13"
+# setuptools 80+ dropped `develop --editable`, which colcon --symlink-install uses.
+setuptools = "<80"
+matplotlib = "*"
+# ArUco marker generation (make-pad) and pad perception (M5)
+opencv = ">=4.8"
+ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.4,<3"
+ros-jazzy-nav-msgs = ">=5.3.8,<6"
+ros-jazzy-joint-state-publisher = ">=2.4.3,<3"
+ros-jazzy-joint-state-publisher-gui = ">=2.4.3,<3"
+ros-jazzy-pcl-ros = ">=2.6.5,<3"
+ros-jazzy-pcl-conversions = ">=2.6.5,<3"

@@ -1,0 +1,35 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export_credentials.cfg
+
+# GDExtension build output (rebuild with `pixi run build`)
+/build/
+/addons/ros2godot/bin/*
+!/addons/ros2godot/bin/.gitkeep
+compile_commands.json
+
+# Optional local godot-cpp checkout (see GODOT_CPP_PATH); CMake fetches it otherwise
+/godot-cpp/
+
+# Sensor recordings (pixi run record)
+/recordings/
+
+# pixi
+.pixi/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# ROS 2 workspace build output (pixi run ros-build)
+/ros/build/
+/ros/install/
+/ros/log/

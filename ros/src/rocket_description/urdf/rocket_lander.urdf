@@ -1,0 +1,626 @@
+<?xml version="1.0"?>
+<!--
+  Rocket lander URDF (companion to rocket_lander.tscn).
+
+  FRAME CONVENTION (launch-vehicle style, right-handed):
+    base_link : origin at fuselage mid-point.  +Z = nose / thrust axis (up when upright),
+                +X = body x, +Y = body y.  (Godot -> ROS:  x = gx,  y = -gz,  z = gy)
+    Azimuth in the XY plane is measured from +X toward +Y; suffixes px/py/nx/ny = +X/+Y/-X/-Y.
+    Sensor links:       aligned with base_link unless noted.
+    Camera *_link:      x = view direction, y = left, z = up (REP-103 body style).
+    Camera *_optical_frame: z = view direction, x = right, y = down (use for image_proc / ArUco pose).
+    Downward sensors in pods (cameras, rangefinders, lidar, radar): x axis points DOWN (-base_link z).
+    Thrust / RCS links: +Z axis = direction of applied force.
+    Gimbal joints: tilt about X then about -Y; revolute joints publish encoder angles via joint_states.
+    Inertia values are placeholders (solid-cylinder approximation).
+-->
+<robot name="rocket_lander">
+
+  <material name="white"><color rgba="0.93 0.93 0.95 1"/></material>
+  <material name="black"><color rgba="0.07 0.07 0.08 1"/></material>
+  <material name="steel"><color rgba="0.4 0.42 0.45 1"/></material>
+  <material name="engine"><color rgba="0.18 0.14 0.12 1"/></material>
+  <material name="sensor"><color rgba="0.05 0.35 0.6 1"/></material>
+  <material name="leg"><color rgba="0.55 0.55 0.58 1"/></material>
+
+  <!-- ===== BASE: fuselage mid-point, z = nose (thrust axis), x/y lateral ===== -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="1.5" length="20"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 9.4" rpy="0 0 0"/>
+      <geometry><cylinder radius="1.52" length="0.8"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 -10.75" rpy="0 0 0"/>
+      <geometry><cylinder radius="1.4" length="1.5"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 13" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.9" length="6"/></geometry>
+      <material name="white"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0 16" rpy="0 0 0"/>
+      <geometry><sphere radius="0.3"/></geometry>
+      <material name="black"/>
+    </visual>
+    <inertial>
+      <origin xyz="0 0 -3" rpy="0 0 0"/>
+      <mass value="22000"/>
+      <inertia ixx="1662375" ixy="0" ixz="0" iyy="1662375" iyz="0" izz="24750"/>
+    </inertial>
+  </link>
+  <link name="com_link"/>
+  <link name="lox_tank_link"/>
+  <link name="rp1_tank_link"/>
+  <link name="imu_a_link"/>
+  <link name="imu_b_link"/>
+  <link name="imu_c_link"/>
+  <link name="gnss_primary_link"/>
+  <link name="gnss_secondary_link"/>
+  <link name="magnetometer_link"/>
+  <link name="pitot_link"/>
+  <link name="static_pressure_link"/>
+  <link name="star_tracker_link"/>
+  <link name="star_tracker_optical_frame"/>
+  <link name="engine_center_gimbal_x_link"/>
+  <link name="engine_center_gimbal_y_link">
+    <visual>
+      <origin xyz="0 0 -0.7" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.35" length="1.4"/></geometry>
+      <material name="engine"/>
+    </visual>
+  </link>
+  <link name="engine_center_thrust_link"/>
+  <link name="engine_center_chamber_pressure_link"/>
+  <link name="engine_outer_px_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.26" length="1.4"/></geometry>
+      <material name="engine"/>
+    </visual>
+  </link>
+  <link name="engine_outer_px_thrust_link"/>
+  <link name="engine_outer_nx_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.26" length="1.4"/></geometry>
+      <material name="engine"/>
+    </visual>
+  </link>
+  <link name="engine_outer_nx_thrust_link"/>
+  <link name="engine_outer_py_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.26" length="1.4"/></geometry>
+      <material name="engine"/>
+    </visual>
+  </link>
+  <link name="engine_outer_py_thrust_link"/>
+  <link name="engine_outer_ny_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.26" length="1.4"/></geometry>
+      <material name="engine"/>
+    </visual>
+  </link>
+  <link name="engine_outer_ny_thrust_link"/>
+  <link name="rcs_pitchyaw_px_link"/>
+  <link name="rcs_pitchyaw_py_link"/>
+  <link name="rcs_pitchyaw_nx_link"/>
+  <link name="rcs_pitchyaw_ny_link"/>
+  <link name="rcs_roll_cw_a_link"/>
+  <link name="rcs_roll_cw_b_link"/>
+  <link name="rcs_roll_ccw_a_link"/>
+  <link name="rcs_roll_ccw_b_link"/>
+  <link name="grid_fin_px_link">
+    <visual>
+      <origin xyz="0.8 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.4 0.12 1.2"/></geometry>
+      <material name="steel"/>
+    </visual>
+  </link>
+  <link name="grid_fin_py_link">
+    <visual>
+      <origin xyz="0.8 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.4 0.12 1.2"/></geometry>
+      <material name="steel"/>
+    </visual>
+  </link>
+  <link name="grid_fin_nx_link">
+    <visual>
+      <origin xyz="0.8 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.4 0.12 1.2"/></geometry>
+      <material name="steel"/>
+    </visual>
+  </link>
+  <link name="grid_fin_ny_link">
+    <visual>
+      <origin xyz="0.8 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.4 0.12 1.2"/></geometry>
+      <material name="steel"/>
+    </visual>
+  </link>
+  <link name="leg_1_hinge_link">
+    <visual>
+      <origin xyz="1.72073 0 -2.45746" rpy="0 -0.61087 0"/>
+      <geometry><cylinder radius="0.09" length="6"/></geometry>
+      <material name="leg"/>
+    </visual>
+    <visual>
+      <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.45" length="0.15"/></geometry>
+      <material name="leg"/>
+    </visual>
+  </link>
+  <link name="leg_1_load_cell_link"/>
+  <link name="leg_1_foot_contact_link"/>
+  <link name="leg_2_hinge_link">
+    <visual>
+      <origin xyz="1.72073 0 -2.45746" rpy="0 -0.61087 0"/>
+      <geometry><cylinder radius="0.09" length="6"/></geometry>
+      <material name="leg"/>
+    </visual>
+    <visual>
+      <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.45" length="0.15"/></geometry>
+      <material name="leg"/>
+    </visual>
+  </link>
+  <link name="leg_2_load_cell_link"/>
+  <link name="leg_2_foot_contact_link"/>
+  <link name="leg_3_hinge_link">
+    <visual>
+      <origin xyz="1.72073 0 -2.45746" rpy="0 -0.61087 0"/>
+      <geometry><cylinder radius="0.09" length="6"/></geometry>
+      <material name="leg"/>
+    </visual>
+    <visual>
+      <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.45" length="0.15"/></geometry>
+      <material name="leg"/>
+    </visual>
+  </link>
+  <link name="leg_3_load_cell_link"/>
+  <link name="leg_3_foot_contact_link"/>
+  <link name="leg_4_hinge_link">
+    <visual>
+      <origin xyz="1.72073 0 -2.45746" rpy="0 -0.61087 0"/>
+      <geometry><cylinder radius="0.09" length="6"/></geometry>
+      <material name="leg"/>
+    </visual>
+    <visual>
+      <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.45" length="0.15"/></geometry>
+      <material name="leg"/>
+    </visual>
+  </link>
+  <link name="leg_4_load_cell_link"/>
+  <link name="leg_4_foot_contact_link"/>
+  <link name="sensor_pod_px_link">
+    <visual>
+      <origin xyz="1.85 0 -11" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.15 0.15"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -11.85" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 1.9"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -12.95" rpy="0 0 0"/>
+      <geometry><box size="0.35 0.35 0.3"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <link name="cam_aruco_down_a_link"/>
+  <link name="cam_aruco_down_a_optical_frame"/>
+  <link name="rangefinder_down_a_link"/>
+  <link name="sensor_pod_nx_link">
+    <visual>
+      <origin xyz="1.85 0 -11" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.15 0.15"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -11.85" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 1.9"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -12.95" rpy="0 0 0"/>
+      <geometry><box size="0.35 0.35 0.3"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <link name="cam_aruco_down_b_link"/>
+  <link name="cam_aruco_down_b_optical_frame"/>
+  <link name="rangefinder_down_b_link"/>
+  <link name="sensor_pod_ny_link">
+    <visual>
+      <origin xyz="1.85 0 -11" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.15 0.15"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -11.85" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 1.9"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -12.95" rpy="0 0 0"/>
+      <geometry><box size="0.35 0.35 0.3"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <link name="cam_optical_flow_down_link"/>
+  <link name="cam_optical_flow_down_optical_frame"/>
+  <link name="flash_lidar_down_link"/>
+  <link name="sensor_pod_py_link">
+    <visual>
+      <origin xyz="1.85 0 -11" rpy="0 0 0"/>
+      <geometry><box size="0.7 0.15 0.15"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -11.85" rpy="0 0 0"/>
+      <geometry><box size="0.12 0.12 1.9"/></geometry>
+      <material name="black"/>
+    </visual>
+    <visual>
+      <origin xyz="2.1 0 -12.95" rpy="0 0 0"/>
+      <geometry><box size="0.35 0.35 0.3"/></geometry>
+      <material name="sensor"/>
+    </visual>
+  </link>
+  <link name="radar_altimeter_down_link"/>
+
+  <!-- ===== MASS PROPERTIES ===== -->
+  <joint name="com_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="com_link"/>
+    <origin xyz="0 0 -3" rpy="0 0 0"/>
+  </joint>
+  <joint name="lox_tank_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lox_tank_link"/>
+    <origin xyz="0 0 4.5" rpy="0 0 0"/>
+  </joint>
+  <joint name="rp1_tank_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rp1_tank_link"/>
+    <origin xyz="0 0 -4.5" rpy="0 0 0"/>
+  </joint>
+  <!-- ===== AVIONICS / NAVIGATION ===== -->
+  <joint name="imu_a_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_a_link"/>
+    <origin xyz="0 0 -3" rpy="0 0 0"/>
+  </joint>
+  <joint name="imu_b_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_b_link"/>
+    <origin xyz="0.5 -0.3 6" rpy="0 0 0"/>
+  </joint>
+  <joint name="imu_c_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_c_link"/>
+    <origin xyz="-0.5 0.3 -7" rpy="0 0 0"/>
+  </joint>
+  <joint name="gnss_primary_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="gnss_primary_link"/>
+    <origin xyz="1.25 0 11.13" rpy="0 0 0"/>
+  </joint>
+  <joint name="gnss_secondary_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="gnss_secondary_link"/>
+    <origin xyz="-1.25 0 11.13" rpy="0 0 0"/>
+  </joint>
+  <joint name="magnetometer_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="magnetometer_link"/>
+    <origin xyz="0 0 13" rpy="0 0 0"/>
+  </joint>
+  <joint name="pitot_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="pitot_link"/>
+    <origin xyz="0 0 17.5" rpy="0 0 0"/>
+  </joint>
+  <joint name="static_pressure_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="static_pressure_link"/>
+    <origin xyz="0 -1.5 3" rpy="0 0 0"/>
+  </joint>
+  <joint name="star_tracker_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="star_tracker_link"/>
+    <origin xyz="0 1.4 11.5" rpy="0 -0.5236 1.5708"/>
+  </joint>
+  <joint name="star_tracker_optical_joint" type="fixed">
+    <parent link="star_tracker_link"/>
+    <child link="star_tracker_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+  <joint name="engine_center_gimbal_x_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="engine_center_gimbal_x_link"/>
+    <origin xyz="0 0 -11.4" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.0873" upper="0.0873" effort="5000000.0" velocity="0.5"/>
+  </joint>
+  <joint name="engine_center_gimbal_y_joint" type="revolute">
+    <parent link="engine_center_gimbal_x_link"/>
+    <child link="engine_center_gimbal_y_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-0.0873" upper="0.0873" effort="5000000.0" velocity="0.5"/>
+  </joint>
+  <joint name="engine_center_thrust_link_joint" type="fixed">
+    <parent link="engine_center_gimbal_y_link"/>
+    <child link="engine_center_thrust_link"/>
+    <origin xyz="0 0 -0.3" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_center_chamber_pressure_link_joint" type="fixed">
+    <parent link="engine_center_gimbal_y_link"/>
+    <child link="engine_center_chamber_pressure_link"/>
+    <origin xyz="0 0 -0.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_px_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="engine_outer_px_link"/>
+    <origin xyz="1 0 -12.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_px_thrust_link_joint" type="fixed">
+    <parent link="engine_outer_px_link"/>
+    <child link="engine_outer_px_thrust_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_nx_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="engine_outer_nx_link"/>
+    <origin xyz="-1 0 -12.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_nx_thrust_link_joint" type="fixed">
+    <parent link="engine_outer_nx_link"/>
+    <child link="engine_outer_nx_thrust_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_py_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="engine_outer_py_link"/>
+    <origin xyz="0 1 -12.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_py_thrust_link_joint" type="fixed">
+    <parent link="engine_outer_py_link"/>
+    <child link="engine_outer_py_thrust_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_ny_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="engine_outer_ny_link"/>
+    <origin xyz="0 -1 -12.1" rpy="0 0 0"/>
+  </joint>
+  <joint name="engine_outer_ny_thrust_link_joint" type="fixed">
+    <parent link="engine_outer_ny_link"/>
+    <child link="engine_outer_ny_thrust_link"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+  <!-- ===== RCS (frame +Z = force direction) ===== -->
+  <joint name="rcs_pitchyaw_px_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_pitchyaw_px_link"/>
+    <origin xyz="1.5 0 9.6" rpy="0 -1.5708 0"/>
+  </joint>
+  <joint name="rcs_pitchyaw_py_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_pitchyaw_py_link"/>
+    <origin xyz="0 1.5 9.6" rpy="0 -1.5708 1.5708"/>
+  </joint>
+  <joint name="rcs_pitchyaw_nx_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_pitchyaw_nx_link"/>
+    <origin xyz="-1.5 0 9.6" rpy="0 -1.5708 3.14159"/>
+  </joint>
+  <joint name="rcs_pitchyaw_ny_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_pitchyaw_ny_link"/>
+    <origin xyz="0 -1.5 9.6" rpy="0 -1.5708 -1.5708"/>
+  </joint>
+  <joint name="rcs_roll_cw_a_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_roll_cw_a_link"/>
+    <origin xyz="1.06066 1.06066 9.6" rpy="1.5708 0 0.7854"/>
+  </joint>
+  <joint name="rcs_roll_cw_b_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_roll_cw_b_link"/>
+    <origin xyz="-1.06066 -1.06066 9.6" rpy="1.5708 0 -2.35619"/>
+  </joint>
+  <joint name="rcs_roll_ccw_a_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_roll_ccw_a_link"/>
+    <origin xyz="-1.06066 1.06066 9.6" rpy="-1.5708 0 2.35619"/>
+  </joint>
+  <joint name="rcs_roll_ccw_b_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rcs_roll_ccw_b_link"/>
+    <origin xyz="1.06066 -1.06066 9.6" rpy="-1.5708 0 -0.7854"/>
+  </joint>
+  <!-- ===== AERODYNAMIC SURFACES (joint position = encoder) ===== -->
+  <joint name="grid_fin_px_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="grid_fin_px_link"/>
+    <origin xyz="1.5 0 8" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5236" upper="0.5236" effort="20000.0" velocity="1.0"/>
+  </joint>
+  <joint name="grid_fin_py_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="grid_fin_py_link"/>
+    <origin xyz="0 1.5 8" rpy="0 0 1.5708"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5236" upper="0.5236" effort="20000.0" velocity="1.0"/>
+  </joint>
+  <joint name="grid_fin_nx_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="grid_fin_nx_link"/>
+    <origin xyz="-1.5 0 8" rpy="0 0 3.14159"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5236" upper="0.5236" effort="20000.0" velocity="1.0"/>
+  </joint>
+  <joint name="grid_fin_ny_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="grid_fin_ny_link"/>
+    <origin xyz="0 -1.5 8" rpy="0 0 -1.5708"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5236" upper="0.5236" effort="20000.0" velocity="1.0"/>
+  </joint>
+  <!-- ===== LANDING LEGS (0 = deployed, positive = stow; joint position = deployment encoder) ===== -->
+  <joint name="leg_1_hinge_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg_1_hinge_link"/>
+    <origin xyz="1.06066 1.06066 -8.5" rpy="0 0 0.7854"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.5" effort="100000.0" velocity="0.5"/>
+  </joint>
+  <joint name="leg_1_load_cell_link_joint" type="fixed">
+    <parent link="leg_1_hinge_link"/>
+    <child link="leg_1_load_cell_link"/>
+    <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_1_foot_contact_link_joint" type="fixed">
+    <parent link="leg_1_hinge_link"/>
+    <child link="leg_1_foot_contact_link"/>
+    <origin xyz="3.44146 0 -4.86491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_2_hinge_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg_2_hinge_link"/>
+    <origin xyz="-1.06066 1.06066 -8.5" rpy="0 0 2.35619"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.5" effort="100000.0" velocity="0.5"/>
+  </joint>
+  <joint name="leg_2_load_cell_link_joint" type="fixed">
+    <parent link="leg_2_hinge_link"/>
+    <child link="leg_2_load_cell_link"/>
+    <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_2_foot_contact_link_joint" type="fixed">
+    <parent link="leg_2_hinge_link"/>
+    <child link="leg_2_foot_contact_link"/>
+    <origin xyz="3.44146 0 -4.86491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_3_hinge_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg_3_hinge_link"/>
+    <origin xyz="-1.06066 -1.06066 -8.5" rpy="0 0 -2.35619"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.5" effort="100000.0" velocity="0.5"/>
+  </joint>
+  <joint name="leg_3_load_cell_link_joint" type="fixed">
+    <parent link="leg_3_hinge_link"/>
+    <child link="leg_3_load_cell_link"/>
+    <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_3_foot_contact_link_joint" type="fixed">
+    <parent link="leg_3_hinge_link"/>
+    <child link="leg_3_foot_contact_link"/>
+    <origin xyz="3.44146 0 -4.86491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_4_hinge_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="leg_4_hinge_link"/>
+    <origin xyz="1.06066 -1.06066 -8.5" rpy="0 0 -0.7854"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0" upper="2.5" effort="100000.0" velocity="0.5"/>
+  </joint>
+  <joint name="leg_4_load_cell_link_joint" type="fixed">
+    <parent link="leg_4_hinge_link"/>
+    <child link="leg_4_load_cell_link"/>
+    <origin xyz="3.44146 0 -4.91491" rpy="0 0 0"/>
+  </joint>
+  <joint name="leg_4_foot_contact_link_joint" type="fixed">
+    <parent link="leg_4_hinge_link"/>
+    <child link="leg_4_foot_contact_link"/>
+    <origin xyz="3.44146 0 -4.86491" rpy="0 0 0"/>
+  </joint>
+  <!-- ===== SENSOR PODS (below engine plane; pod x = outward, downward sensors: x = look direction) ===== -->
+  <joint name="sensor_pod_px_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_pod_px_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+  <joint name="cam_aruco_down_a_joint" type="fixed">
+    <parent link="sensor_pod_px_link"/>
+    <child link="cam_aruco_down_a_link"/>
+    <origin xyz="2.1 0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="cam_aruco_down_a_optical_joint" type="fixed">
+    <parent link="cam_aruco_down_a_link"/>
+    <child link="cam_aruco_down_a_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+  <joint name="rangefinder_down_a_joint" type="fixed">
+    <parent link="sensor_pod_px_link"/>
+    <child link="rangefinder_down_a_link"/>
+    <origin xyz="2.1 -0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="sensor_pod_nx_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_pod_nx_link"/>
+    <origin xyz="0 0 0" rpy="0 0 3.14159"/>
+  </joint>
+  <joint name="cam_aruco_down_b_joint" type="fixed">
+    <parent link="sensor_pod_nx_link"/>
+    <child link="cam_aruco_down_b_link"/>
+    <origin xyz="2.1 0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="cam_aruco_down_b_optical_joint" type="fixed">
+    <parent link="cam_aruco_down_b_link"/>
+    <child link="cam_aruco_down_b_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+  <joint name="rangefinder_down_b_joint" type="fixed">
+    <parent link="sensor_pod_nx_link"/>
+    <child link="rangefinder_down_b_link"/>
+    <origin xyz="2.1 -0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="sensor_pod_ny_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_pod_ny_link"/>
+    <origin xyz="0 0 0" rpy="0 0 -1.5708"/>
+  </joint>
+  <joint name="cam_optical_flow_down_joint" type="fixed">
+    <parent link="sensor_pod_ny_link"/>
+    <child link="cam_optical_flow_down_link"/>
+    <origin xyz="2.1 0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="cam_optical_flow_down_optical_joint" type="fixed">
+    <parent link="cam_optical_flow_down_link"/>
+    <child link="cam_optical_flow_down_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+  </joint>
+  <joint name="flash_lidar_down_joint" type="fixed">
+    <parent link="sensor_pod_ny_link"/>
+    <child link="flash_lidar_down_link"/>
+    <origin xyz="2.1 -0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+  <joint name="sensor_pod_py_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="sensor_pod_py_link"/>
+    <origin xyz="0 0 0" rpy="0 0 1.5708"/>
+  </joint>
+  <joint name="radar_altimeter_down_joint" type="fixed">
+    <parent link="sensor_pod_py_link"/>
+    <child link="radar_altimeter_down_link"/>
+    <origin xyz="2.1 -0.08 -13.1" rpy="0 1.5708 1.5708"/>
+  </joint>
+</robot>

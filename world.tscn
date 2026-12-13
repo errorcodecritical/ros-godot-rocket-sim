@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://mkf3tsqqsl8c"]
+
+[ext_resource type="PackedScene" uid="uid://bx4txgyw3jv1e" path="res://rocket/rocket_lander.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://cgaumsi57wdg" path="res://maps/gm_flatgrass/gm_flatgrass.tscn" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://b4hvxo11lhy61" path="res://rocket/rocket_physics.gd" id="3_tlwt5"]
+[ext_resource type="Script" uid="uid://by8lxqrdoxc7g" path="res://rocket/rocket_effects.gd" id="5_dwbse"]
+[ext_resource type="Shader" uid="uid://ch122ionomtcq" path="res://rocket/flame_core.gdshader" id="6_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://cv5jryokn61g4" path="res://maps/landing_pad/landing_pad.tscn" id="8_pad"]
+[ext_resource type="Script" uid="uid://bw84vfn7qp8r7" path="res://rocket/monte_carlo.gd" id="9_campaign"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
+sky_top_color = Color(0.44705883, 0.88235295, 1, 1)
+sky_horizon_color = Color(0.8980392, 1, 1, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sun_angle_max = 23.25
+
+[sub_resource type="Sky" id="Sky_fj7yv"]
+sky_material = SubResource("ProceduralSkyMaterial_f3sb7")
+
+[sub_resource type="Environment" id="Environment_tlwt5"]
+background_mode = 2
+sky = SubResource("Sky_fj7yv")
+ambient_light_source = 2
+ambient_light_color = Color(0.45840502, 0.45840508, 0.45840502, 1)
+fog_enabled = true
+fog_light_color = Color(0.3539302, 0.5924729, 0.6505529, 1)
+fog_sun_scatter = 0.6
+fog_density = 0.0001
+fog_sky_affect = 0.0
+volumetric_fog_density = 0.0887
+
+[node name="World" type="Node3D" unique_id=2062455876]
+
+[node name="GodotClockSource" type="GodotClockSource" parent="." unique_id=1750268194]
+process_priority = -1
+process_physics_priority = -1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=20432801]
+environment = SubResource("Environment_tlwt5")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2045187439]
+transform = Transform3D(-0.7570609, 0.4208286, -0.49976206, 0, 0.76492906, 0.64411455, 0.65334433, 0.4876339, -0.57909787, -5.565783, 5.076192, -5.138168)
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 200.0
+
+[node name="gm_flatgrass" parent="." unique_id=2108985465 instance=ExtResource("2_fj7yv")]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 35, 0)
+metadata/_edit_lock_ = true
+
+[node name="LandingPad" parent="." unique_id=202735851 instance=ExtResource("8_pad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.186403, 21.884, 2.3227825)
+metadata/role = "LZ-1 landing pad: slab at ground level (y 21.884), map-frame origin and ArUco markers"
+
+[node name="Rocket" parent="." unique_id=488455244 instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.186403, 35.494, 2.3227825)
+script = ExtResource("3_tlwt5")
+
+[node name="Camera3D" type="Camera3D" parent="Rocket" unique_id=1611739562]
+transform = Transform3D(-0.9991732, 0.0022445656, 0.04058959, 0.020845024, 0.88550395, 0.4641638, -0.034900405, 0.46462628, -0.88481885, 3.2063277, 22.774086, -39.81865)
+
+[node name="RocketEffects" type="Node" parent="Rocket" unique_id=261585092]
+script = ExtResource("5_dwbse")
+flame_shader = ExtResource("6_pkg7o")
+flame_length_per_radius = 50.0
+flame_intensity = 100.0
+light_energy = 100.0
+
+[node name="TruthRecorder" type="Node" parent="." unique_id=1395823771]
+
+[node name="TestCampaign" type="Node" parent="." unique_id=990220024]
+script = ExtResource("9_campaign")
+metadata/role = "M6 test campaign (MonteCarloRunner): tick `enabled` or start Godot with -- --mc-name=<name>; needs `pixi run mission estimate:=true campaign:=true`"
+
+[node name="SimSpeed" type="Node" parent="." unique_id=2106459622]
+metadata/role = "Simulation speed (fixed dt; speed x real time if the machine keeps up), render cap, real-time factor overlay. Command line: -- --sim-speed=2 --render-fps=30"
